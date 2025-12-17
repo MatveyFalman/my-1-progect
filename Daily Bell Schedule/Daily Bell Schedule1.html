@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Расписание звонков</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #000; 
+      color: #fff; 
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center; 
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px; 
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #1e90ff; 
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background-color 0.3s;
+      text-align: center;
+      min-width: 100px;
+      flex: 1 1 auto;
+      text-overflow: ellipsis;
+    }
+
+    .buttons a:hover {
+      background-color: #0b5ea8; 
+    }
+
+    .schedule {
+      width: 100%;
+      max-width: 800px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+      min-width: 300px;
+    }
+
+    th, td {
+      border: 1px solid #fff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #333;
+    }
+
+    td {
+      background-color: #222;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 20px;
+      }
+
+      .buttons a {
+        font-size: 14px;
+        padding: 10px 15px;
+      }
+
+      th, td {
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Выберите расписание</h1>
+  <div class="buttons">
+    <a href="#class45мин" onclick="showSchedule('45 мин')">45 мин</a>
+    <a href="#class35мин" onclick="showSchedule('35 мин')">35 мин</a>
+  </div>
+
+  <div class="schedule" id="schedule">
+    <!-- Здесь будет расписание -->
+  </div>
+
+  <script>
+    const schedules = {
+      "45 мин": `
+        <h2>Расписание звонков по 45 мин</h2>
+        <table>
+          <tr><th>номер урока</th><th>расписание</th></tr>
+          <tr><td>начало</td><td>8:30</td></tr>
+          <tr><td>1</td><td>8:30-9:15</td></tr>
+          <tr><td>2</td><td>9:25-10:10</td></tr>
+          <tr><td>3</td><td>10:20-11:05</td></tr>
+          <tr><td>4</td><td>11:15-12:00</td></tr>
+          <tr><td>5</td><td>12:10-12:55</td></tr>
+          <tr><td>6</td><td>13:05-13:50</td></tr>
+          <tr><td>7</td><td>14:00-14:45</td></tr>
+        </table>
+      `,
+      "35 мин": `
+        <h2>Расписание звонков по 35 мин</h2>
+        <table>
+          <tr><th>номер урока</th><th>расписание</th></tr>
+          <tr><td>начало</td><td>8:30</td></tr>
+          <tr><td>1</td><td>8:30-9:05</td></tr>
+          <tr><td>2</td><td>9:15-9:50</td></tr>
+          <tr><td>3</td><td>10:00-10:35</td></tr>
+          <tr><td>4</td><td>10:50-11:25</td></tr>
+          <tr><td>5</td><td>11:35-12:10</td></tr>
+          <tr><td>6</td><td>12:15-12:50</td></tr>
+          <tr><td>7</td><td>12:55-13:30</td></tr>
+        </table>
+      `
+    };
+
+    function showSchedule(className) {
+      document.getElementById('schedule').innerHTML = schedules[className];
+    }
+  </script>
+</body>
+</html>

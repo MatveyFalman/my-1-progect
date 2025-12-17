@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Расписание 8 класса</title>
+
+  <!-- ОБЯЗАТЕЛЬНО для телефона -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.4rem;
+      margin: 20px 0 10px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .buttons button {
+      background-color: #1e90ff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      min-width: 90px;
+    }
+
+    .buttons button.active {
+      background-color: #0b5ea8;
+    }
+
+    .schedule {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 12px;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #333;
+    }
+
+    td {
+      background-color: #222;
+      word-break: break-word;
+    }
+
+    /* Адаптация под телефон */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.3rem; }
+      table { font-size: 0.95rem; }
+      th, td { padding: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Расписание 8 класса</h1>
+
+  <div class="buttons">
+    <button onclick="showSchedule('8A', this)">8 А</button>
+    <button onclick="showSchedule('8B', this)">8 Б</button>
+  </div>
+
+  <div class="schedule" id="schedule"></div>
+
+  <script>
+    const schedules = {
+      "8A": `
+        <h2>8 А класс</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>черчение, физика, история, алгебра</td></tr>
+          <tr><td>Вторник</td><td>английский язык, ОИВТ, алгебра, русский язык, физика, физ-ра</td></tr>
+          <tr><td>Среда</td><td>история, литература, алгебра, физ-ра, кыргызский язык</td></tr>
+          <tr><td>Четверг</td><td>география, английский язык, ЧиО, литература</td></tr>
+          <tr><td>Пятница</td><td>география, геометрия, кыргызский язык, адабият, русский язык</td></tr>
+        </table>
+      `,
+      "8B": `
+        <h2>8 Б класс</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>история, черчение, алгебра, русский язык, физика</td></tr>
+          <tr><td>Вторник</td><td>ОИВТ, физика, литература, физ-ра, алгебра</td></tr>
+          <tr><td>Среда</td><td>русский язык, алгебра, история, ИРР, английский язык</td></tr>
+          <tr><td>Четверг</td><td>кыргызский язык, география, адабият, физ-ра, ЧиО</td></tr>
+          <tr><td>Пятница</td><td>литература, география, геометрия, английский язык, кыргызский язык</td></tr>
+        </table>
+      `
+    };
+
+    function showSchedule(className, btn) {
+      document.getElementById('schedule').innerHTML = schedules[className];
+
+      document.querySelectorAll('.buttons button')
+        .forEach(b => b.classList.remove('active'));
+
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

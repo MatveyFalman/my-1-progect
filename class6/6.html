@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание 6 класса</title>
+
+  <style>
+    body {
+      background-color: #000; 
+      color: #fff; 
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: flex-start; 
+      align-items: center; 
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: clamp(24px, 4vw, 36px);
+    }
+
+    /* --- Кнопки выбора класса --- */
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #1e90ff; 
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: clamp(16px, 3.5vw, 20px);
+      transition: background-color 0.3s, transform 0.2s;
+      min-width: 110px;
+    }
+
+    .buttons a:hover {
+      background-color: #0b5ea8; 
+      transform: scale(1.05);
+    }
+
+    .schedule {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    /* --- Таблица --- */
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 100%;
+      color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: clamp(14px, 2.8vw, 18px);
+    }
+
+    th, td {
+      border: 1px solid #fff;
+      padding: 12px;
+    }
+
+    th {
+      background-color: #333;
+    }
+
+    td {
+      background-color: #222;
+      text-align: left;
+    }
+
+    /* --- Адаптация для маленьких экранов --- */
+    @media (max-width: 420px) {
+      .buttons {
+        gap: 12px;
+      }
+
+      .buttons a {
+        padding: 12px 18px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Выберите класс</h1>
+
+  <div class="buttons">
+    <a href="#6A" onclick="showSchedule('6A')">6 А</a>
+    <a href="#6B" onclick="showSchedule('6B')">6 Б</a>
+  </div>
+
+  <div class="schedule" id="schedule"></div>
+
+  <script>
+    const schedules = {
+      "6A": `
+        <h2>Расписание 6 А класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>география, история, математика, английский яз, русский яз, ИХТ</td></tr>
+          <tr><td>Вторник</td><td>- , - , английский яз, кыргызский яз, русский яз, ЧиО, математика</td></tr>
+          <tr><td>Среда</td><td>музыка, физ-ра, литература, ОИВТ, труды</td></tr>
+          <tr><td>Четверг</td><td>- , - , русский яз, математика, литература, кыргызский яз, география</td></tr>
+          <tr><td>Пятница</td><td>- , - , адабият, физ-ра, математика, русский яз, история</td></tr>
+        </table>
+      `,
+      "6B": `
+        <h2>Расписание 6 Б класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>- , - , русский яз, математика, физ-ра, история, английский яз, география</td></tr>
+          <tr><td>Вторник</td><td>- , ИХТ, кыргызский яз, английский яз, математика, русский яз, ЧиО</td></tr>
+          <tr><td>Среда</td><td>- , труды, ОИВТ, музыка, история, русский яз</td></tr>
+          <tr><td>Четверг</td><td>- , - , математика, русский яз, кыргызский яз, литература</td></tr>
+          <tr><td>Пятница</td><td>- , - , физ-ра, адабият, литература, математика, география</td></tr>
+        </table>
+      `
+    };
+
+    function showSchedule(className) {
+      document.getElementById('schedule').innerHTML = schedules[className];
+
+      // Автопрокрутка вниз к таблице
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

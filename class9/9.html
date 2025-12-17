@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание 9 класса</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #1e90ff;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 18px;
+      transition: background-color 0.3s;
+      text-align: center;
+      min-width: 90px;
+      display: inline-block;
+    }
+
+    .buttons a:hover {
+      background-color: #0b5ea8;
+    }
+
+    /* Контейнер для таблицы — добавлена адаптивность */
+    .schedule {
+      width: 100%;
+      max-width: 900px;
+      overflow-x: auto;
+      margin-top: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+      min-width: 500px;
+    }
+
+    th, td {
+      border: 1px solid #fff;
+      padding: 10px;
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #333;
+    }
+
+    td {
+      background-color: #222;
+    }
+
+    /* Телефоны */
+    @media (max-width: 480px) {
+      .buttons a {
+        font-size: 16px;
+        padding: 10px 18px;
+      }
+
+      th, td {
+        padding: 8px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Выберите класс</h1>
+
+  <div class="buttons">
+    <a href="#9A" onclick="showSchedule('9A')">9 А</a>
+    <a href="#9B" onclick="showSchedule('9B')">9 Б</a>
+  </div>
+
+  <div class="schedule" id="schedule"></div>
+
+  <script>
+    const schedules = {
+      "9A": `
+        <h2>Расписание 9 А класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>русский яз, география, кыргызский яз, история, алгебра</td></tr>
+          <tr><td>Вторник</td><td>литература, физ-ра, алгебра, кыргызский яз, черчение, физика</td></tr>
+          <tr><td>Среда</td><td>адабият, кыргызский яз, англизский яз, русский яз, география, алгебра</td></tr>
+          <tr><td>Четверг</td><td>ОИВТ, физ-ра, история</td></tr>
+          <tr><td>Пятница</td><td>геометрия, литература, физика, ИРР, англизский яз, ЧиО</td></tr>
+        </table>
+      `,
+
+      "9B": `
+        <h2>Расписание 9 Б класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>англизский яз, русский яз, география, кыргызский яз, история, адабият</td></tr>
+          <tr><td>Вторник</td><td>физ-ра, русский яз, физика, алгебра, кыргызский яз</td></tr>
+          <tr><td>Среда</td><td>алгебра, география, черчение, кыргызский яз, литература, ЧиО</td></tr>
+          <tr><td>Четверг</td><td>геометрия, ОИВТ, физ-ра, история, литература</td></tr>
+          <tr><td>Пятница</td><td>англизский яз, ИРР, алгебра, физика</td></tr>
+        </table>
+      `
+    };
+
+    function showSchedule(className) {
+      document.getElementById('schedule').innerHTML = schedules[className];
+    }
+  </script>
+
+</body>
+</html>

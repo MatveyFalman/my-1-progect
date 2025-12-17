@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание 5 класса</title>
+
+  <style>
+    body {
+      background-color: #000; 
+      color: #fff; 
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #1e90ff; 
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: clamp(16px, 3.5vw, 20px);
+      transition: background-color 0.3s, transform 0.2s;
+      min-width: 110px;
+    }
+
+    .buttons a:hover {
+      background-color: #0b5ea8; 
+      transform: scale(1.05);
+    }
+
+    .schedule {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: clamp(14px, 3vw, 18px);
+    }
+
+    th, td {
+      border: 1px solid #fff;
+      padding: 12px;
+    }
+
+    th {
+      background-color: #333;
+    }
+
+    td {
+      background-color: #222;
+    }
+
+    /* Адаптация на маленьких телефонах */
+    @media (max-width: 420px) {
+      .buttons {
+        gap: 10px;
+      }
+
+      .buttons a {
+        padding: 12px 18px;
+        min-width: 90px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Выберите класс</h1>
+
+  <div class="buttons">
+    <a href="#class5A" onclick="showSchedule('5A')">5 А</a>
+    <a href="#class5B" onclick="showSchedule('5B')">5 Б</a>
+  </div>
+
+  <div class="schedule" id="schedule"></div>
+
+  <script>
+    const schedules = {
+      "5A": `
+        <h2>Расписание 5 А класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>математика, ОИВТ, музыка, ИХТ, английский яз, русский яз</td></tr>
+          <tr><td>Вторник</td><td>математика, кыргызский яз, литература, английский яз, история</td></tr>
+          <tr><td>Среда</td><td>математика, русский яз, Я и Мир, физ-ра</td></tr>
+          <tr><td>Четверг</td><td>математика, русский яз, естествознание, кыргызский яз</td></tr>
+          <tr><td>Пятница</td><td>математика, адабият, литература, Я и Мир, история, физ-ра</td></tr>
+        </table>
+      `,
+      "5B": `
+        <h2>Расписание 5 Б класса</h2>
+        <table>
+          <tr><th>День</th><th>Предметы</th></tr>
+          <tr><td>Понедельник</td><td>ОИВТ, математика, английский, физ-ра, кыргызский яз, русский яз</td></tr>
+          <tr><td>Вторник</td><td>кыргызский, математика, история, ИХТ, естествознание</td></tr>
+          <tr><td>Среда</td><td>русский яз, математика, физ-ра, литература</td></tr>
+          <tr><td>Четверг</td><td>литература, музыка, ИХТ, Я и Мир, английский яз, математика</td></tr>
+          <tr><td>Пятница</td><td>литература, математика, Я и Мир, адабият, естествознание, история</td></tr>
+        </table>
+      `
+    };
+
+    function showSchedule(className) {
+      document.getElementById('schedule').innerHTML = schedules[className];
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
